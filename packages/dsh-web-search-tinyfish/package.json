@@ -1,0 +1,49 @@
+{
+  "name": "@yakitori/dsh-web-search-tinyfish",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Searches and reads web pages through TinyFish: the Search API for web_search and the Fetch API for web_fetch, which renders JavaScript-heavy pages and reads PDFs. Replaces DeepSeek-native search.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Oni-giri/dsh-yakitori-plugin.git",
+    "directory": "packages/dsh-web-search-tinyfish"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-plugin-manager",
+        "@deepseek-ai/dsh-api-remotes"
+      ]
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-agent": ">=0.2.2-rc.1 <0.3.0-0",
+    "@deepseek-ai/dsh-credentials": ">=0.2.2-rc.1 <0.3.0-0",
+    "@deepseek-ai/dsh-launch-environment": ">=0.2.2-rc.1 <0.3.0-0",
+    "@deepseek-ai/dsh-web": ">=0.2.2-rc.1 <0.3.0-0",
+    "@deepseek-ai/cordis": "~4.1.0"
+  },
+  "devDependencies": {
+    "@deepseek-ai/schemastery": "~3.19.0"
+  }
+}

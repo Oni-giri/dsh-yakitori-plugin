@@ -1,0 +1,32 @@
+# Doop (design studio) over MCP.
+#
+# Doop serves a stateless MCP endpoint on port 4400. When this harness runs on
+# the same Umbrel as Doop (the `yakitori-doop` app), it reaches Doop over the
+# Umbrel's internal Docker network by container name rather than through the
+# public/Tailscale hostname (which does not resolve from there):
+#
+#   http://yakitori-doop_web_1:4400/mcp
+#
+# On other hosts, point `url` at Doop's public hostname instead.
+#
+# The endpoint authenticates headless agents with an agent key minted in Doop
+# Settings (`Authorization: Bearer dpk_…`). Put the key in $DSH_HOME/.env as:
+#
+#   DOOP_AGENT_KEY=dpk_...
+#
+# Revoking that key in Doop cuts this connection off immediately.
+#
+# `failOnStartupError: false` keeps an outage (Doop stopped or restarting) from
+# stopping the harness; the MCP client keeps reconnecting and the tools appear
+# once the endpoint answers.
+
+- insert:
+    - id: doop-mcp
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: doop
+        transport: streamable-http
+        url: http://yakitori-doop_web_1:4400/mcp
+        headers:
+          Authorization: !!js "process.env.DOOP_AGENT_KEY ? 'Bearer ' + process.env.DOOP_AGENT_KEY : 'Bearer dpk_SET_DOOP_AGENT_KEY'"
+        failOnStartupError: false

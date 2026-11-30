@@ -1,0 +1,13 @@
+{
+  "name": "dsh-yakitori-plugin",
+  "private": true,
+  "description": "Yakitori's own DeepSeek Harness bundles.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Oni-giri/dsh-yakitori-plugin.git"
+  },
+  "workspaces": [
+    "packages/*"
+  ]
+}

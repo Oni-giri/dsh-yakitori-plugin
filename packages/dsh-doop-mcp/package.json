@@ -1,0 +1,27 @@
+{
+  "name": "@yakitori/dsh-doop-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Connects the Doop design studio MCP server so the agent can work on Doop canvases with you.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Oni-giri/dsh-yakitori-plugin.git",
+    "directory": "packages/dsh-doop-mcp"
+  },
+  "exports": {
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

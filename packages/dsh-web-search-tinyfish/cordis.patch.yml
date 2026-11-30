@@ -1,0 +1,25 @@
+# Use TinyFish for both web tools: Search for web_search (replacing DeepSeek-native
+# search) and Fetch for web_fetch (replacing the plain HTTP fetcher, which cannot
+# run JavaScript or read PDFs).
+# - web: pin both providers to TinyFish (the override replaces the whole config).
+#   Set fetchProvider back to http to fetch without TinyFish.
+# - web-search-deepseek: disable the DeepSeek-native search provider row.
+# - web-search-tinyfish: the TinyFish search and fetch providers. The API key is
+#   read from the TINYFISH_API_KEY credential (set it on the Plugins page, or
+#   in ~/.dsh credentials).
+
+- id: web
+  name: '@deepseek-ai/dsh-web'
+  config:
+    searchProvider: tinyfish
+    fetchProvider: tinyfish
+
+- id: web-search-deepseek
+  name: '@deepseek-ai/dsh-web-search-deepseek'
+  disabled: true
+
+- insert:
+    - id: web-search-tinyfish
+      name: '@yakitori/dsh-web-search-tinyfish'
+      config:
+        apiKeyEnv: TINYFISH_API_KEY

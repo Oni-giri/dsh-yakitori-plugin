@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "TinyFish Web Search",
+    "description": "Searches and reads web pages through TinyFish: the Search API for web_search and the Fetch API for web_fetch, which renders JavaScript-heavy pages and reads PDFs. Replaces DeepSeek-native search."
+  }
+}
